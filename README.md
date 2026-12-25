@@ -1,11 +1,34 @@
 # Tiếng Anh Mỗi Ngày
 
 Ứng dụng học tiếng Anh hằng ngày dành riêng cho người Việt. Chạy trong trình duyệt,
-không cần cài đặt, không cần tài khoản.
+không cần cài đặt, không cần tài khoản, không có máy chủ.
 
-**Cách chạy:** nhấp đúp `index.html`.
-Nếu muốn dùng Google Sheet, PWA hoặc chấm phát âm thì chạy `serve.cmd` rồi mở
-`http://localhost:8731` — trình duyệt chặn các tính năng đó trên `file://`.
+### 👉 Dùng ngay: **https://manhlh1.github.io/tieng-anh-moi-ngay/**
+
+Bản trên web có HTTPS nên đủ cả micro, PWA và đồng bộ Google Sheet. Trên điện thoại,
+mở link rồi chọn *Thêm vào màn hình chính* là dùng như một ứng dụng thật, chạy cả khi
+mất mạng.
+
+**Chạy dưới máy:** nhấp đúp `index.html`. Nếu cần Google Sheet, PWA hoặc chấm phát âm
+thì chạy `serve.cmd` rồi mở `http://localhost:8731` — trình duyệt chặn các tính năng đó
+trên `file://`.
+
+> Tiến độ lưu riêng theo từng tên miền. Học ở `localhost` rồi chuyển sang bản web thì
+> phải **Cài đặt → Xuất bản sao** ở bên này và **Khôi phục** ở bên kia, hoặc đơn giản là
+> nối cùng một Google Sheet cho cả hai.
+
+### Tự đưa lên web (miễn phí)
+
+App chỉ gồm tệp tĩnh nên host ở đâu cũng được, không bao giờ mất phí:
+
+```bash
+gh repo create <tên-kho> --public --source=. --push
+gh api -X POST repos/<user>/<tên-kho>/pages -f "source[branch]=main" -f "source[path]=/"
+```
+
+Khoảng một phút sau là có link `https://<user>.github.io/<tên-kho>/`. Muốn giữ kho mã
+riêng tư thì tạo kho `--private` rồi nối vào Cloudflare Pages — bản miễn phí của
+Cloudflare cho phép deploy từ kho riêng tư.
 
 ---
 
