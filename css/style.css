@@ -287,7 +287,45 @@ p  { margin: 0 0 .75rem; }
 
 @media (max-width: 420px) {
   .grades { grid-template-columns: repeat(2, 1fr); }
-  .hero { grid-template-columns: 1fr; justify-items: center; text-align: center; }
+}
+
+/* ------------------------------------------------------------ điện thoại */
+
+@media (max-width: 620px) {
+  /* Thanh điều hướng 6 mục xuống 3 dòng là ăn mất 143px, gần 1/5 màn hình.
+     Cho cuộn ngang một dòng thay vì xuống dòng. */
+  .topbar { gap: .4rem .6rem; padding: .5rem .8rem; }
+  .brand-name { font-size: .95rem; }
+  .nav {
+    width: 100%; margin-left: 0;
+    flex-wrap: nowrap; overflow-x: auto;
+    scrollbar-width: none; -ms-overflow-style: none;
+  }
+  .nav::-webkit-scrollbar { display: none; }
+  .nav-btn { white-space: nowrap; flex: none; padding: .35rem .6rem; }
+  .view { padding-top: 1rem; }
+  h1 { margin-bottom: .1rem; }
+  .sub { margin-bottom: 1rem; }
+}
+
+@media (max-width: 460px) {
+  /* Xếp dọc thì nút "Bắt đầu học" bị đẩy xuống dưới màn hình.
+     Giữ vòng tròn và lưới chỉ số cạnh nhau, thu nhỏ lại.
+     justify-items:center từng làm lưới co về đúng một cột 96px — phải là stretch. */
+  .hero {
+    grid-template-columns: auto 1fr;
+    gap: .7rem;
+    justify-items: stretch;
+    text-align: left;
+  }
+  .ring, .ring svg { width: 92px; height: 92px; }
+  .ring-num { font-size: 1.25rem; }
+  .ring-cap { font-size: .65rem; }
+  .stat-grid { grid-template-columns: repeat(2, 1fr); gap: .35rem; }
+  .stat { padding: .4rem .5rem; }
+  .stat-num { font-size: 1.05rem; }
+  .stat-cap { font-size: .68rem; line-height: 1.3; }
+  .card { padding: .85rem; }
 }
 
 /* ------------------------------------------------------------- bộ từ, list */

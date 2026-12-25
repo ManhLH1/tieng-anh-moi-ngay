@@ -185,6 +185,8 @@ Mỗi mẹo kèm bộ từ bấm vào là nghe được. Màn hình chính xoay 
 - **Cài được như ứng dụng** (PWA) và chạy offline nhờ service worker
 - **Nhắc học** theo giờ bạn chọn — chỉ chạy khi app còn mở trong một thẻ hoặc đã cài
   làm ứng dụng; trình duyệt không cho trang web gửi thông báo khi đã đóng hẳn
+- **Ép một kiểu luyện** trong Cài đặt khi muốn tập trung vào đúng điểm yếu — ví dụ hôm nay
+  chỉ nghe chép. Để mặc định *Tự động* thì app chọn theo độ chín của từng từ.
 - **Giao diện sáng / tối / theo hệ thống** — nút `◐` trên thanh trên cùng
 - **Phím tắt**: `1`–`4` chấm điểm/chọn đáp án · `Enter` kiểm tra hoặc tiếp tục ·
   `Space` lật thẻ · `R` nghe lại · `Ctrl+Z` hoàn tác · `Esc` thoát phiên
@@ -209,6 +211,21 @@ vòng quét thay vì quét hai lần kèm một lần sắp xếp.
 
 Khi bộ nhớ trình duyệt đầy, app cắt bớt nhật ký cũ để cứu lấy phần tiến độ; nếu vẫn
 không đủ thì **hiện cảnh báo đỏ ở màn Hôm nay** thay vì âm thầm ngừng lưu.
+
+## Bố cục điện thoại
+
+Đo bằng khung 360×740 (cỡ máy Android phổ thông), vì học hằng ngày thì chủ yếu dùng
+điện thoại:
+
+| | Trước | Sau |
+|---|---:|---:|
+| Thanh điều hướng | 143 px (3 dòng) | **91 px** (1 dòng cuộn ngang) |
+| Lưới chỉ số | 1 cột | **2 cột** |
+| Nút “Bắt đầu học” | ở 753 px — **dưới màn hình** | ở 352 px — **thấy ngay** |
+
+Thủ phạm của cột đơn là `justify-items: center` trên lưới cha: nó làm lưới con co về
+đúng `min-content` (96 px) thay vì giãn hết bề ngang. Cả 7 kiểu luyện đã kiểm lại ở khổ
+này: không tràn lề, không cuộn ngang.
 
 ---
 

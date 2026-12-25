@@ -22,7 +22,8 @@
     requestRetention: 0.9,
     micEnabled: true,          // bật kiểu luyện nói
     reminderHour: 20,          // giờ nhắc học (0 = tắt)
-    theme: 'auto'              // auto | light | dark
+    theme: 'auto',             // auto | light | dark
+    practiceMode: 'auto'       // auto = chọn theo độ chín của thẻ
   };
 
   var DEFAULT_SYNC = {

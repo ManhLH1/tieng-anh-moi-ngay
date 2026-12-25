@@ -629,6 +629,16 @@
         '<div class="field"><label for="rr">Mục tiêu ghi nhớ: <b id="rrv">' + Math.round(s.requestRetention * 100) + '%</b></label>' +
           '<input type="range" id="rr" min="80" max="97" step="1" value="' + Math.round(s.requestRetention * 100) + '">' +
           '<div class="help">Cao hơn = ôn dày hơn, nhớ chắc hơn nhưng tốn thời gian hơn. 90% là mức cân bằng.</div></div>' +
+        '<div class="field"><label for="pm">Kiểu luyện</label><select id="pm">' +
+          [['auto', 'Tự động theo độ chín của từ (khuyên dùng)']]
+            .concat(Object.keys(MODE_NAME).filter(function (k) { return k !== 'intro'; })
+              .map(function (k) { return [k, 'Chỉ ' + MODE_NAME[k].toLowerCase()]; }))
+            .map(function (o) {
+              return '<option value="' + o[0] + '"' + (o[0] === s.practiceMode ? ' selected' : '') + '>' +
+                esc(o[1]) + '</option>';
+            }).join('') +
+        '</select><div class="help">Để tự động thì từ mới sẽ làm quen trước, nhớ chắc dần mới chuyển ' +
+          'sang gõ, nghe chép rồi tự chấm. Ép một kiểu khi bạn muốn tập trung vào đúng điểm yếu của mình.</div></div>' +
       '</div>' +
 
       /* ------------------------------------------------- Google Sheet */
@@ -744,6 +754,7 @@
 
     var el;
     if ((el = document.getElementById('vo'))) el.onchange = function () { Store.setSetting('voice', this.value); };
+    if ((el = document.getElementById('pm'))) el.onchange = function () { Store.setSetting('practiceMode', this.value); };
     if ((el = document.getElementById('mic'))) el.onchange = function () { Store.setSetting('micEnabled', this.checked); };
     if ((el = document.getElementById('rh'))) el.onchange = function () {
       Store.setSetting('reminderHour', +this.value);
@@ -897,6 +908,17 @@
   /** Chọn kiểu luyện dựa trên độ chín của thẻ */
   function pickMode(item, idx) {
     if (session.cfg.force) return session.cfg.force;
+
+    // người học ép một kiểu cụ thể (ví dụ hôm nay chỉ muốn luyện nghe)
+    var forced = Store.settings().practiceMode;
+    if (forced && forced !== 'auto' && MODE_NAME[forced]) {
+      // ghép câu cần câu ví dụ đủ dài, không có thì lùi về thẻ lật
+      if (forced === 'sentence' &&
+          !(item.word.ex && item.word.ex.trim().split(/\s+/).length >= 4)) return 'flash';
+      if (forced === 'speak' && !(Speech.canListen() && Store.settings().micEnabled)) return 'flash';
+      return forced;
+    }
+
     var c = item.card;
     if (!c || c.state === SRS.State.New) return 'intro';
     var canSpeak = Speech.canListen() && Store.settings().micEnabled;
