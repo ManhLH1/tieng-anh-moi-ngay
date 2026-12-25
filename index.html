@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="description" content="Ứng dụng học tiếng Anh hằng ngày dành cho người Việt — ôn tập giãn cách FSRS, luyện gõ, nghe chép, chấm phát âm, đồng bộ Google Sheet.">
+<meta name="theme-color" content="#2f6df6">
+<title>Tiếng Anh Mỗi Ngày</title>
+<link rel="stylesheet" href="css/style.css">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="icon.svg">
+</head>
+<body>
+
+<header class="topbar">
+  <div class="brand" data-go="home">
+    <span class="brand-mark">📖</span>
+    <span class="brand-name">Tiếng Anh Mỗi Ngày</span>
+    <span class="syncdot" id="syncdot" hidden></span>
+  </div>
+  <nav class="nav">
+    <button class="theme-btn" id="theme" title="Đổi giao diện sáng/tối">◐</button>
+    <button class="nav-btn" data-go="home">Hôm nay</button>
+    <button class="nav-btn" data-go="decks">Bộ từ</button>
+    <button class="nav-btn" data-go="notebook">Sổ tay</button>
+    <button class="nav-btn" data-go="tips">Mẹo</button>
+    <button class="nav-btn" data-go="stats">Tiến độ</button>
+    <button class="nav-btn" data-go="settings">Cài đặt</button>
+  </nav>
+</header>
+
+<main id="view" class="view"></main>
+
+<div id="toast" class="toast" hidden></div>
+
+<script src="js/data/deck-daily.js"></script>
+<script src="js/data/deck-work.js"></script>
+<script src="js/data/deck-phrasal.js"></script>
+<script src="js/data/deck-toeic.js"></script>
+<script src="js/data/deck-travel.js"></script>
+<script src="js/data/deck-tech.js"></script>
+<script src="js/data/tips.js"></script>
+<script src="js/srs.js"></script>
+<script src="js/audio.js"></script>
+<script src="js/store.js"></script>
+<script src="js/sheets.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>
